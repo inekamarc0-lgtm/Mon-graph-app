@@ -47,3 +47,60 @@ function aggregate(bars, sec) {
   for (const b of bars) {
     const k = Math.floor(b[0] / sec) * sec;
     if (!cur || cur[0] !== k) { if (cur) out.push(cur); cur = [k, b[1], b[2], b[3], b[4], b[5]]; }
+    else { cur[2] = Math.max(cur[2], b[2]); cur[3] = Math.min(cur[3], b[3]); cur[4] = b[4]; cur[5] += b[5]; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+function decimals(sym, price, hint) {
+  if (sym.endsWith('=X') && price < 20) return 5;
+  if (Number.isFinite(hint)) return hint;
+  return price >= 100 ? 2 : price >= 10 ? 3 : 4;
+}
+
+function getChart(sym, tf, live) {
+  const cfg = TFC[tf];
+  const ttl = live ? 3000 : 20000;
+  return cached('c:' + sym + '|' + tf + '|' + (live ? 1 : 0), ttl, async () => {
+    const j = await yf('/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=' + cfg.i + '&range=' + (live ? cfg.lr : cfg.r) + '&includePrePost=false');
+    const { meta, bars } = parseChart(j);
+    const out = cfg.agg ? aggregate(bars, cfg.agg) : bars;
+    const last = out.length ? out[out.length - 1][4] : meta.regularMarketPrice;
+    return {
+      symbol: meta.symbol || sym, tf, live: !!live,
+      meta: { name: meta.shortName || meta.longName || '', cur: meta.currency || '', exch: meta.exchangeName || '', dec: decimals(sym, last || 1, meta.priceHint), price: meta.regularMarketPrice },
+      bars: out
+    };
+  });
+}
+
+function getQuote(sym) {
+  return cached('q:' + sym, 10000, async () => {
+    const j = await yf('/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=5d&includePrePost=false');
+    const { meta, bars } = parseChart(j);
+    const lastBar = bars.length ? bars[bars.length - 1][4] : null;
+    const price = meta.regularMarketPrice != null ? meta.regularMarketPrice : lastBar;
+    if (price == null) throw new HttpErr(404, 'Pas de cotation');
+    const prev = bars.length >= 2 ? bars[bars.length - 2][4] : (meta.chartPreviousClose != null ? meta.chartPreviousClose : null);
+    const chg = prev != null ? price - prev : 0;
+    return { symbol: sym, name: meta.shortName || meta.longName || '', cur: meta.currency || '', price, prev, chg, pct: prev ? chg / prev * 100 : 0, dec: decimals(sym, price, meta.priceHint) };
+  });
+}
+
+function search(q) {
+  return cached('s:' + q.toLowerCase(), 60000, async () => {
+    const j = await yf('/v1/finance/search?q=' + encodeURIComponent(q) + '&quotesCount=12&newsCount=0&listsCount=0');
+    const res = [], seen = new Set();
+    const fx = q.match(/^\s*([A-Za-z]{3})\s*\/\s*([A-Za-z]{3})\s*$/);
+    if (fx) { const s = (fx[1] + fx[2]).toUpperCase() + '=X'; seen.add(s); res.push({ symbol: s, name: fx[1].toUpperCase() + '/' + fx[2].toUpperCase(), exch: 'Forex', type: 'Devise' }); }
+    for (const x of (j.quotes || [])) {
+      if (!x.symbol || seen.has(x.symbol)) continue;
+      seen.add(x.symbol);
+      res.push({ symbol: x.symbol, name: x.shortname || x.longname || '', exch: x.exchDisp || '', type: x.typeDisp || '' });
+    }
+    return { results: res };
+  });
+}
+
+module.exports = { HttpErr, getChart, getQuote, search };
