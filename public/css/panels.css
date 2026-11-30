@@ -1,0 +1,29 @@
+/*
+  css/panels.css – STYLES de la disposition en 1 à 4 panneaux superposés (conteneur, panneau actif, poignée de redimensionnement).
+  Préfixe gp- (la classe .pn existe déjà dans l'application : ne pas l'utiliser). Variables du thème : --bg --pn --bd --tx --mt --ac.
+  À lier dans index.html :  <link rel="stylesheet" href="/css/panels.css">   (le fera la phase 2)
+*/
+
+/* conteneur : les panneaux s'empilent verticalement et se partagent la hauteur (flex défini par layout.js, ex. style="flex:0.5") */
+.gp-stack{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;background:var(--bg,#0f1218)}
+
+/* un panneau */
+.gp-panel{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:var(--bg,#0f1218)}
+.gp-panel canvas{display:block;width:100%;height:100%;touch-action:none}
+
+/* panneau actif : fin cadre de couleur (reçoit la barre d'outils et la barre haute) */
+.gp-panel.gp-active::after{content:"";position:absolute;inset:0;border:1.5px solid var(--ac,#2962ff);border-radius:2px;pointer-events:none;z-index:20}
+
+/* étiquette « actif · unité » en coin du panneau */
+.gp-tag{position:absolute;top:6px;left:8px;z-index:21;padding:2px 8px;border-radius:6px;background:rgba(22,27,36,.78);
+  color:var(--tx,#d1d4dc);font:600 12px/18px system-ui,sans-serif;pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* poignée entre deux panneaux : zone tactile 20 px, trait visible 4 px */
+.gp-handle{position:relative;flex:0 0 20px;margin:-8px 0;z-index:25;cursor:row-resize;touch-action:none;background:transparent}
+.gp-handle::before{content:"";position:absolute;left:0;right:0;top:8px;height:4px;background:var(--bd,#2a2e39)}
+.gp-handle::after{content:"";position:absolute;left:50%;top:5px;width:36px;height:10px;margin-left:-18px;border-radius:5px;background:var(--mt,#8a90a0);opacity:.55}
+.gp-handle.gp-drag::before{background:var(--ac,#2962ff)}
+
+/* panneau en cours de chargement / en erreur */
+.gp-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;
+  color:var(--mt,#8a90a0);font:14px/1.4 system-ui,sans-serif;pointer-events:none}
