@@ -1,0 +1,37 @@
+/*
+  css/alerts.css – STYLES des alertes : bouton « + » (appui long), cloche + pastille rouge, liste des alertes.
+  Préfixe al- (aucun conflit avec les classes existantes). Utilise les variables du thème : --bg --pn --bd --tx --mt --up --dn --ac.
+  À lier dans index.html :  <link rel="stylesheet" href="/css/alerts.css">   (le fera la phase 5)
+*/
+
+/* bouton « + » collé au bord de l'axe des prix, à la hauteur du doigt */
+.al-plus{position:absolute;right:0;z-index:30;width:40px;height:40px;margin-top:-20px;border-radius:50%;
+  border:1px solid var(--ac,#2962ff);background:var(--pn,#161b24);color:var(--ac,#2962ff);
+  font:600 24px/38px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);touch-action:manipulation}
+.al-plus:active{transform:scale(.94)}
+.al-plus-prix{position:absolute;right:48px;z-index:30;margin-top:-11px;padding:2px 8px;border-radius:6px;
+  background:var(--pn,#161b24);color:var(--tx,#d1d4dc);border:1px solid var(--bd,#2a2e39);font:12px/18px system-ui,sans-serif;white-space:nowrap}
+
+/* cloche dans la barre haute */
+.al-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;
+  padding:0 6px;border:0;background:transparent;color:var(--tx,#d1d4dc);cursor:pointer;touch-action:manipulation}
+.al-bell svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.al-badge{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:#e53935;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;box-sizing:border-box;pointer-events:none}
+.al-badge[hidden]{display:none}
+
+/* liste des alertes déclenchées */
+.al-list{display:flex;flex-direction:column;gap:10px;padding:4px 0 12px}
+.al-group{border:1px solid var(--bd,#2a2e39);border-radius:12px;background:var(--pn,#161b24);overflow:hidden}
+.al-head{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.al-sym{flex:1;min-width:0;font:600 15px/1.2 system-ui,sans-serif;color:var(--tx,#d1d4dc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-count{font:600 12px/1 system-ui,sans-serif;color:#fff;background:#e53935;border-radius:10px;padding:3px 7px}
+.al-open{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--ac,#2962ff);color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
+.al-row{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--bd,#2a2e39);
+  font:13px/1.3 system-ui,sans-serif;color:var(--mt,#8a90a0)}
+.al-row b{color:var(--tx,#d1d4dc);font-weight:600}
+.al-row.al-new b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#e53935}
+.al-empty{padding:28px 12px;text-align:center;color:var(--mt,#8a90a0);font:14px/1.4 system-ui,sans-serif}
+.al-actions{display:flex;gap:8px;flex-wrap:wrap}
+.al-actions button{min-height:40px;padding:0 14px;border:1px solid var(--bd,#2a2e39);border-radius:8px;background:transparent;color:var(--tx,#d1d4dc);font:13px system-ui,sans-serif;cursor:pointer}
