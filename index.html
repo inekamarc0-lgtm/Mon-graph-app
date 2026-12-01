@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Terminal graphique – Yahoo Finance</title>
+<title>Terminal graphique – Twelve Data</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0f1218">
 <link rel="icon" href="/icons/icon-512.png">
@@ -104,7 +104,27 @@ input[type=color]{width:34px;height:32px;padding:0;border:1px solid var(--bd);bo
 .otr .nm{flex:1;padding:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 .otr button{border:0;background:none;width:38px;height:38px;padding:0;display:grid;place-items:center}
 .otr.dim .nm{opacity:.45}
-#wlo{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none}#wlo.o{display:block}
+#wlo{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none}#wlo.o{display:block}
+#wlp{background:var(--bg);color:var(--tx)}
+.wh b{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.wh button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mt)}
+.wh button:hover{background:var(--gr)}
+.ws{padding:4px 12px 10px}
+.ws input{width:100%;box-sizing:border-box;height:44px;padding:0 14px 0 40px;border-radius:12px;border:1px solid var(--bd);background:var(--pn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23787b86' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center/18px;font:inherit;font-size:15px;color:var(--tx);outline:none;transition:border-color .15s,box-shadow .15s}
+.ws input:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(41,98,255,.18)}
+.ws input::placeholder{color:var(--mt)}
+#wsc{overflow-y:auto;max-height:62vh}
+.wt select{border-radius:10px;background:var(--pn)}
+.wt button{border-radius:10px;background:var(--pn);border:1px solid var(--bd)}
+.wrow{border-bottom:1px solid var(--bd);border-radius:0;padding:10px 14px;min-height:58px;transition:background .12s}
+.wrow:hover{background:var(--pn)}
+.wrow.cur{background:rgba(41,98,255,.10)}
+.wm b{font-size:15px;font-weight:600}
+.wm small{font-size:12px}
+.wb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mt)}
+.wb:hover{background:var(--gr);color:var(--tx)}
+.wp{font-size:14px;font-weight:600}
+.wf{background:var(--pn);border-radius:0 0 12px 12px}
 #wlp{position:absolute;left:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);box-shadow:4px 0 24px rgba(0,0,0,.5)}
 .wh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;font-size:17px}.wh button{border:0;background:none;font-size:22px}
 .wt{display:flex;gap:6px;padding:0 12px 8px}.wt select{flex:1;min-height:40px;min-width:0}.wt button{min-width:40px;min-height:40px;padding:0;display:grid;place-items:center;font-size:20px}
@@ -141,7 +161,7 @@ input[type=color]{width:34px;height:32px;padding:0;border:1px solid var(--bd);bo
 <div class="wt"><select id="wls"></select><button id="wla" title="Nouvelle liste">＋</button><button id="wlr" title="Renommer la liste"></button><button id="wld" title="Supprimer la liste"></button></div>
 <div class="ws"><input id="wq" type="search" placeholder="Rechercher un actif : or, AAPL, EUR/USD…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
 <div id="wsc"><div id="wsr"></div><div id="wli"></div></div>
-<div class="wf" id="wlf">Source : Yahoo Finance</div>
+<div class="wf" id="wlf">Source : Twelve Data</div>
 </div></div>
 <div id="ts"></div>
 <div id="sh"><div class="shb" id="shb"></div></div>
@@ -327,7 +347,7 @@ tag(cp?'Stop '+pn(S.p)+' · '+c.amS.toFixed(2):'Stop : '+dv(S.p)+' ('+pn(S.p)+')
 tag((d.t=='long'?'Long':'Court')+(d.rr?' · R/R '+(c.gd(T.p)/(c.gd(S.p)||1e-9)).toFixed(2):'')+' · Qté '+c.qty,mx,ye,'#4c525e','c',fs,tc)}
 if(d.plab)Z.AT.push([fa(e.p),ye,d.col],[fa(T.p),yt,d.colu],[fa(S.p),ys,d.cold]);
 txtBox(d,xa,Math.min(ye,yt,ys),xa+w,Math.max(ye,yt,ys))}}
-function draw(){if(!D.length){const S0=getComputedStyle(document.documentElement);cx.clearRect(0,0,W,H);cx.fillStyle=S0.getPropertyValue('--bg').trim();cx.fillRect(0,0,W,H);cx.fillStyle=S0.getPropertyValue('--mt').trim();cx.font='14px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(errMsg?'⚠ '+errMsg:'Chargement des données Yahoo Finance…',W/2,H/2);return}
+function draw(){if(!D.length){const S0=getComputedStyle(document.documentElement);cx.clearRect(0,0,W,H);cx.fillStyle=S0.getPropertyValue('--bg').trim();cx.fillRect(0,0,W,H);cx.fillStyle=S0.getPropertyValue('--mt').trim();cx.font='14px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(errMsg?'⚠ '+errMsg:'Chargement des données Twelve Data…',W/2,H/2);return}
 V.s=clamp(V.s,-pw()/V.bw*.6,D.length-3);
 bs=D[clamp(Math.round(V.s),0,D.length-1)].c;
 const last=D[D.length-1];cx.font=ds.fs+'px system-ui,sans-serif';
@@ -438,7 +458,7 @@ else if(drag.k=='pz'&&ptrs.size==2){const[a,b]=[...ptrs.values()],d=Math.hypot(a
 else if(drag.k=='tx'){V.bw=clamp(drag.bw*Math.exp(((drag.x-p.x)-(drag.y-p.y))/35),2,60);V.s=drag.ic-(pw()/2-V.bw/2)/V.bw}
 else if(drag.k=='pan'){V.s=drag.s-(p.x-drag.x)/V.bw;const dy=p.y-drag.y;if(Math.abs(dy)>14)drag.m=true;
 if(drag.m){Y.auto=false;ypan(drag.lo,drag.hi,dy)}}
-else if(drag.k=='ax'){Y.auto=false;yzoom(drag.lo,drag.hi,Math.exp((p.y-drag.y)/150))}
+else if(drag.k=='ax'){Y.auto=false;yzoom(drag.lo,drag.hi,Math.exp((p.y-drag.y)/75))}
 else if(drag.k=='mv'){if(Math.hypot(p.x-mouse.x,p.y-mouse.y)>=0&&!drag.sn){snap();drag.sn=1}const b=pt(p,true),di=b.i-drag.a.i,df=fw(b.p)-fw(drag.a.p);dr[sel].pts=drag.o.map(o=>({i:o.i+di,p:iv(fw(o.p)+df)}))}
 else if(drag.k=='h'){if(!drag.sn){snap();drag.sn=1}const b=pt(p),d=dr[sel],h=drag.h;
 if(isP(d)){if(h==0)d.pts[0]=b;else{d.pts[1].i=d.pts[2].i=b.i;d.pts[h].p=b.p}}else d.pts[h]=b}}
@@ -696,7 +716,7 @@ $('#cre').onclick=()=>{Object.assign(ds,DS0);applyIc();svds();Y.auto=true;buildC
 $('#cl').onclick=()=>{snap();dr=[];sel=null;ui();R()};
 $('#au').onclick=()=>{Y.auto=true;V.bw=9;V.s=D.length-pw()/V.bw+6;R()};
 $('#th').onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark';R()};
-/* ===== Données Yahoo Finance (via server.js) ===== */
+/* ===== Données Twelve Data (via server.js) ===== */
 IC.wl=sv('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>');
 async function api(u){const r=await fetch(u);let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.error)||('Erreur '+r.status));return j}
 const stepMs=()=>TF[dTf||tf]*6e4;
@@ -731,9 +751,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.length)
 /* ===== Listes de surveillance ===== */
 const DEFWL={cur:'l1',lists:[{id:'l1',name:'Principale',items:[['GC=F','Or (futures)'],['DX-Y.NYB','Indice Dollar (DXY)'],['EURUSD=X','EUR/USD'],['USDCAD=X','USD/CAD'],['BTC-USD','Bitcoin'],['^GSPC','S&P 500']]},{id:'l2',name:'Actions',items:[['AAPL','Apple'],['MSFT','Microsoft'],['NVDA','NVIDIA'],['TSLA','Tesla']]}]};
 let WL=null,Q={},wlOpen=false,sq=0;
-try{WL=JSON.parse(localStorage.getItem('gtwl')||'null')}catch(e){}
-if(!WL||!Array.isArray(WL.lists)||!WL.lists.length)WL=clone(DEFWL);
-const svwl=()=>{try{localStorage.setItem('gtwl',JSON.stringify(WL))}catch(e){}};
+const readWL=k=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x&&Array.isArray(x.lists)&&x.lists.length?x:null}catch(e){return null}};
+WL=readWL('gtwl')||readWL('gtwl_bak');
+if(!WL)WL=clone(DEFWL);
+const svwl=()=>{const t=JSON.stringify(WL);try{localStorage.setItem('gtwl',t);localStorage.setItem('gtwl_bak',t)}catch(e){}};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const curL=()=>WL.lists.find(l=>l.id===WL.cur)||(WL.cur=WL.lists[0].id,WL.lists[0]);
 function buildSel(){const s=$('#wls');s.innerHTML='';WL.lists.forEach(l=>s.add(new Option(l.name+' ('+l.items.length+')',l.id)));s.value=curL().id}
 function renderWL(){const box=$('#wli');box.innerHTML='';const L=curL();
@@ -746,7 +768,7 @@ up.onclick=e=>{e.stopPropagation();if(k>0){const x=L.items;[x[k-1],x[k]]=[x[k],x
 rm.onclick=e=>{e.stopPropagation();L.items.splice(k,1);svwl();buildSel();renderWL()};
 r.onclick=()=>{closeWL();switchTo(it[0],tf)};r.append(m,p,up,rm);box.appendChild(r)})}
 async function refreshQ(){const ss=curL().items.map(i=>i[0]).slice(0,40);if(!ss.length)return;
-try{const j=await api('/api/quotes?symbols='+encodeURIComponent(ss.join(',')));(j.quotes||[]).forEach(q=>{Q[q.symbol]=q});if(wlOpen){renderWL();$('#wlf').textContent='Source : Yahoo Finance · cotations du '+new Date().toLocaleTimeString('fr-FR')+' (peuvent être différées selon la place de marché)'}}
+try{const j=await api('/api/quotes?symbols='+encodeURIComponent(ss.join(',')));(j.quotes||[]).forEach(q=>{Q[q.symbol]=q});if(wlOpen){renderWL();$('#wlf').textContent='Source : Twelve Data · cotations du '+new Date().toLocaleTimeString('fr-FR')+' (peuvent être différées selon la place de marché)'}}
 catch(e){$('#wlf').textContent='Cotations indisponibles : '+e.message}}
 function openWL(){wlOpen=true;$('#wlo').classList.add('o');buildSel();renderWL();refreshQ()}
 function closeWL(){wlOpen=false;$('#wlo').classList.remove('o');$('#wq').blur()}
