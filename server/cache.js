@@ -1,8 +1,8 @@
 'use strict';
 /*
-  server/cache.js – CACHE MÉMOIRE avec partage des requêtes simultanées (deux demandes identiques = un seul appel Yahoo).
+  server/cache.js – CACHE MÉMOIRE avec partage des requêtes simultanées (deux demandes identiques = un seul appel au fournisseur).
   Expose : cached(clé, durée_ms, fonction_asynchrone). Si les données sont trop vieilles ou jamais rafraîchies : ici.
-  Utilisé par : yahoo.js
+  Utilisé par : twelvedata.js
 */
 const cache = new Map();
 
