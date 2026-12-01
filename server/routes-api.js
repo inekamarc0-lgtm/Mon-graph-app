@@ -3,11 +3,11 @@
   server/routes-api.js – ROUTES /api/* : /api/health, /api/chart, /api/quotes, /api/search + envoi des réponses JSON.
   Expose : send(res, code, obj), handleApi(req, res, url).
   Si une route renvoie une mauvaise erreur / un mauvais code HTTP : ici. Ajouter une route = ajouter un bloc dans handleApi.
-  Dépend de : config.js, ratelimit.js, yahoo.js
+  Dépend de : config.js, ratelimit.js, twelvedata.js
 */
 const { SYM, TFC } = require('./config');
 const { limited } = require('./ratelimit');
-const { getChart, getQuote, search } = require('./yahoo');
+const { getChart, getQuote, search } = require('./twelvedata');
 
 function send(res, code, obj) {
   const b = JSON.stringify(obj);
